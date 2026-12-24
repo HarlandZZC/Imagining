@@ -1,0 +1,103 @@
+[
+  {
+    "id": "formats/final_count",
+    "task": "Define a countable event. Ask for its total at the final second.",
+    "input": {
+      "modality_probabilities": {
+        "video": 1.0
+      },
+      "chunk_seconds": 1,
+      "observation_formats": {
+        "video": "[Video-Only]{description}"
+      },
+      "question_format": "[Text]{question}",
+      "question_mode": "query_at_time"
+    },
+    "response_formats": {
+      "integer": {
+        "pattern": "0|[1-9][0-9]*"
+      },
+      "silence": {
+        "value": "[silence]"
+      }
+    },
+    "duration_seconds": [
+      5,
+      12
+    ],
+    "reply_count": [
+      1,
+      1
+    ],
+    "last_assessment": "last_second"
+  },
+  {
+    "id": "formats/repeated_binary",
+    "task": "Ask whether an observable condition holds at selected times. Ground each answer in the evidence available at that time.",
+    "input": {
+      "modality_probabilities": {
+        "video": 1.0
+      },
+      "chunk_seconds": 1,
+      "observation_formats": {
+        "video": "[Video-Only]{description}"
+      },
+      "question_format": "[Text]{question}",
+      "question_mode": "multi_query"
+    },
+    "response_formats": {
+      "yes_no": {
+        "values": [
+          "Yes",
+          "No"
+        ]
+      },
+      "silence": {
+        "value": "[silence]"
+      }
+    },
+    "duration_seconds": [
+      5,
+      12
+    ],
+    "reply_count": [
+      2,
+      3
+    ],
+    "last_assessment": "last_second"
+  },
+  {
+    "id": "formats/continuous_description",
+    "task": "Specify a property to monitor in the opening instruction. Describe each change in that property when it becomes observable.",
+    "input": {
+      "modality_probabilities": {
+        "video": 0.5,
+        "audio_video": 0.5
+      },
+      "chunk_seconds": 1,
+      "observation_formats": {
+        "video": "[Video-Only]{description}",
+        "audio_video": "[Audio-Visual]{description}"
+      },
+      "question_format": "[Text]{question}",
+      "question_mode": "continuous"
+    },
+    "response_formats": {
+      "natural_language": {
+        "max_words": 30
+      },
+      "silence": {
+        "value": "[silence]"
+      }
+    },
+    "duration_seconds": [
+      5,
+      12
+    ],
+    "reply_count": [
+      2,
+      3
+    ],
+    "last_assessment": "last_second"
+  }
+]
