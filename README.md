@@ -6,7 +6,6 @@
 
 <p align="center">
   <a href="https://arxiv.org/abs/2612.38500"><img src="assets/arxiv.svg" alt="arXiv" height="24"></a>
-  <a href="https://huggingface.co/papers/2612.38500"><img src="assets/hf-daily-papers.svg" alt="Upvote on Hugging Face Daily Papers" height="24"></a>
   <a href="LICENSE"><img src="assets/mit-license.svg" alt="MIT License" height="24"></a>
 </p>
 
